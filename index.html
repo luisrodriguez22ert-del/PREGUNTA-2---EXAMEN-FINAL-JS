@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de pedidos</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 420px; margin: 2rem auto; padding: 0 1rem; }
+        form { display: grid; gap: 0.5rem; }
+        input, button { padding: 0.6rem; font: inherit; }
+        .mensaje { margin-top: 1rem; padding: 0.75rem; border-radius: 6px; }
+        .mensaje:empty { display: none; }
+        .mensaje.ok { background: #e6f4ea; color: #1e5b2f; }
+        .mensaje.error { background: #fdeaea; color: #a4262c; }
+    </style>
+</head>
+<body>
+    <form id="registro" novalidate>
+        <label for="nombre">Nombre del cliente</label>
+        <input type="text" id="nombre" placeholder="Ej.: Ana Torres">
+
+        <label for="producto">Producto</label>
+        <input type="text" id="producto" placeholder="Ej.: detergente">
+
+        <label for="cantidad">Cantidad</label>
+        <input type="number" id="cantidad" min="1" step="1">
+
+        <label for="PrecioUnitario">Precio unitario</label>
+        <input type="number" id="PrecioUnitario" min="0.01" step="0.01">
+
+        <button type="submit">Registrar pedido</button>
+        <section id="mensaje" class="mensaje" role="status" aria-live="polite"></section>
+    </form>
+    <script src="app.js"></script>
+</body>
+</html>
